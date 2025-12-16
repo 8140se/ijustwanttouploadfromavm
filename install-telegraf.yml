@@ -1,0 +1,18 @@
+---
+- hosts: servers
+  user: vagrant
+  become: yes
+  become_method: sudo
+
+  tasks:
+  ##
+  #  Descargar Telegraf
+  ##
+  - name: Descargando paquete de Telegraf
+    shell: wget https://dl.influxdata.com/telegraf/releases/telegraf_1.5.3-1_amd64.deb
+
+  ##
+  # Instalar Telegraf
+  ##
+  - name: Instalando Telegraf
+    shell: dpkg -i telegraf_1.5.3-1_amd64.deb
